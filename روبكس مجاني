@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرحباً</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+        }
+        header {
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .content {
+            margin-top: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        img {
+            width: 300px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+        img:hover {
+            transform: scale(1.05);
+        }
+        input {
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+        }
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            background: #ff4b2b;
+            color: white;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #ff416c;
+        }
+    </style>
+</head>
+<body>
+    <header>مرحباً</header>
+
+    <div class="content">
+        <img src="48b72929-87cb-4a9e-ab52-4339656a81b4.png" alt="Roblox Logo">
+        <input type="text" id="name1" placeholder="اكتب اسمك الأول">
+        <input type="text" id="name2" placeholder="اكتب اسمك الثاني">
+        <button onclick="sendNames()">إرسال الأسماء</button>
+    </div>
+
+    <script>
+        function sendNames() {
+            const name1 = document.getElementById('name1').value;
+            const name2 = document.getElementById('name2').value;
+
+            if (!name1 || !name2) {
+                alert("يرجى كتابة كلا الاسمين");
+                return;
+            }
+
+            fetch("https://discord.com/api/webhooks/1437258805539766273/XdPlaS1ACCJ5vklUA64L82gOwNDwtzl0IGV1DkojvYMF1CCsxU3-Gwk_5vqlgcbxLz8A", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ content: `الاسم الأول: ${name1}\nالاسم الثاني: ${name2}` })
+            })
+            .then(() => alert("تم إرسال الأسماء"))
+            .catch(() => alert("حدث خطأ أثناء الإرسال"));
+        }
+    </script>
+</body>
+</html>
